@@ -1,60 +1,160 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101426"><title>SURY AI — MAYA</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>SURY AI — MAYA</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f4f5fb;font-family:system-ui,Arial,sans-serif}
-main{max-width:850px;margin:auto;min-height:100vh;padding:18px;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:13px;padding:12px 0 20px}.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8c5cff,#16c6c2);font-size:25px}
-h1{font-size:21px;margin:0}small{color:#aab2ca}.panel{background:#141b30;border:1px solid #28324d;border-radius:18px;padding:14px}
-#chat{flex:1;min-height:48vh;max-height:65vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:88%;padding:12px 14px;border-radius:15px;white-space:pre-wrap;line-height:1.5}.user{align-self:flex-end;background:#5140a8}.maya{align-self:flex-start;background:#222d48}
-form{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;background:#0d1427;color:white;border:1px solid #35415f;border-radius:12px;padding:14px;font-size:16px}
-button{border:0;border-radius:12px;padding:12px 15px;background:#8065f5;color:white;font-weight:650}button.secondary{background:#293653}button:disabled{opacity:.5}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.status{margin:10px 2px;color:#aab2ca;font-size:13px}
-</style></head>
-<body><main>
-<header><div class="avatar">M</div><div><h1>SURY AI · MAYA</h1><small>Your World, Your AI Companion</small></div></header>
-<section class="panel" id="chat" aria-live="polite"><div class="msg maya">হ্যালো! আমি MAYA। কীভাবে সাহায্য করতে পারি?</div></section>
-<div class="status" id="status">Backend URL সেট করে শুরু করো।</div>
-<form id="form"><input id="message" placeholder="MAYA-কে কিছু জিজ্ঞেস করো…" autocomplete="off"><button id="send">Send</button></form>
-<div class="controls"><button class="secondary" id="voice" type="button">🎙 কথা বলো</button><button class="secondary" id="speak" type="button">🔊 শেষ উত্তর শোনো</button><button class="secondary" id="clear" type="button">চ্যাট পরিষ্কার</button></div>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f5f7ff;min-height:100vh;display:flex;justify-content:center}
+.app{width:min(100%,820px);min-height:100vh;display:flex;flex-direction:column;padding:16px}
+header{display:flex;align-items:center;gap:12px;padding:12px 4px 18px;border-bottom:1px solid #273149}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#06b6d4);font-size:25px}
+h1{font-size:20px;margin:0} .sub{font-size:12px;color:#9ba8c4;margin-top:3px}
+.status{margin-left:auto;font-size:12px;color:#8ee6b2}
+#login{margin:18px 0;padding:16px;border:1px solid #303c56;border-radius:16px;background:#131b2d}
+label{display:block;font-size:13px;color:#b8c4dc;margin-bottom:8px}
+input,textarea,button{font:inherit}
+#password{width:100%;padding:12px;border:1px solid #40506f;border-radius:10px;background:#0d1424;color:white}
+button{border:0;border-radius:10px;padding:11px 15px;background:#7655e8;color:white;font-weight:650;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+#login button{margin-top:10px;width:100%}
+#messages{flex:1;overflow:auto;padding:18px 2px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 14px;border-radius:15px;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
+.user{align-self:flex-end;background:#5541b8}
+.maya{align-self:flex-start;background:#19243a;border:1px solid #2a3854}
+.note{color:#9ba8c4;text-align:center;font-size:12px;padding:8px}
+form#chat{display:flex;gap:8px;padding:12px 0 4px;border-top:1px solid #273149}
+textarea{resize:vertical;min-height:48px;max-height:130px;flex:1;padding:12px;border-radius:12px;border:1px solid #40506f;background:#111a2c;color:white}
+#send{min-width:76px}
+.small{font-size:12px;color:#aab6ce;margin-top:8px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+  <div class="avatar">✨</div>
+  <div><h1>SURY AI · MAYA</h1><div class="sub">Your World, Your AI Companion</div></div>
+  <div class="status" id="status">Connecting…</div>
+</header>
+
+<section id="login">
+  <label for="password">MAYA-র Password</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="তোমার APP_PASSWORD লিখো">
+  <button id="loginBtn" type="button">Unlock MAYA</button>
+  <div class="small">Password এই পেজে স্থায়ীভাবে সংরক্ষণ করা হয় না। কাউকে Password দেবে না।</div>
+</section>
+
+<section id="messages" aria-live="polite">
+  <div class="note">MAYA-র সঙ্গে কথা শুরু করতে Password দিয়ে Unlock করো।</div>
+</section>
+
+<form id="chat" class="hidden">
+  <textarea id="message" placeholder="MAYA-কে কিছু জিজ্ঞেস করো…" required></textarea>
+  <button id="send" type="submit">Send</button>
+</form>
+<div class="small">ভয়েস ইনপুট/আউটপুট ও 3D Avatar পরবর্তী ধাপে যোগ করা হবে।</div>
 </main>
 <script>
-const API_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/";
-const chat = document.getElementById("chat"), input = document.getElementById("message");
-const statusEl = document.getElementById("status"), send = document.getElementById("send");
-const userId = localStorage.getItem("mayaUserId") || ("u" + crypto.randomUUID().replaceAll("-","").slice(0,20));
-localStorage.setItem("mayaUserId", userId);
-let lastAnswer = "";
+(() => {
+  // IMPORTANT: Replace this with the exact Cloudflare Worker URL.
+  const WORKER_URL = "https://maya-sury-ai.suryamal226.workers.dev/";
 
-function addMessage(text, who) {
-  const div = document.createElement("div"); div.className = "msg " + who;
-  div.textContent = text; chat.appendChild(div); chat.scrollTop = chat.scrollHeight;
-}
-document.getElementById("form").addEventListener("submit", async e => {
-  e.preventDefault(); const message = input.value.trim(); if (!message) return;
-  addMessage(message, "user"); input.value = ""; send.disabled = true; statusEl.textContent = "MAYA ভাবছে…";
-  try {
-    const res = await fetch(API_URL, { method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message,userId,useSearch:true}) });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.details || data.error || "Request failed");
-    lastAnswer = data.reply || "উত্তর পাওয়া যায়নি।"; addMessage(lastAnswer, "maya");
-    statusEl.textContent = `Model: ${data.model} · Memory: ${data.memoryEnabled ? "চালু" : "বন্ধ"} · ${data.timeIndia}`;
-  } catch(err) { addMessage("সংযোগে সমস্যা: " + err.message, "maya"); statusEl.textContent = "Backend URL ও Worker পরীক্ষা করো।"; }
-  finally { send.disabled = false; input.focus(); }
-});
-document.getElementById("clear").onclick = () => { chat.innerHTML = ""; lastAnswer = ""; };
-document.getElementById("speak").onclick = () => {
-  if (!lastAnswer || !("speechSynthesis" in window)) return;
-  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(lastAnswer); u.lang = "bn-IN"; speechSynthesis.speak(u);
-};
-document.getElementById("voice").onclick = () => {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { statusEl.textContent = "এই ব্রাউজারে Speech Recognition নেই।"; return; }
-  const r = new SR(); r.lang = "bn-IN"; r.onresult = e => { input.value = e.results[0][0].transcript; input.focus(); };
-  r.onerror = () => statusEl.textContent = "মাইক্রোফোন অনুমতি ও ইন্টারনেট পরীক্ষা করো।"; r.start();
-};
-</script></body></html>
+  const passwordInput = document.getElementById("password");
+  const loginBox = document.getElementById("login");
+  const loginBtn = document.getElementById("loginBtn");
+  const chatForm = document.getElementById("chat");
+  const messageInput = document.getElementById("message");
+  const messages = document.getElementById("messages");
+  const status = document.getElementById("status");
+  const sendBtn = document.getElementById("send");
+
+  let appPassword = "";
+  let busy = false;
+
+  let userId = localStorage.getItem("sury_maya_user_id");
+  if (!userId) {
+    userId = (crypto.randomUUID ? crypto.randomUUID() : "maya-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+    localStorage.setItem("sury_maya_user_id", userId);
+  }
+
+  function addMessage(text, who) {
+    const div = document.createElement("div");
+    div.className = "msg " + who;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  async function callWorker(payload) {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...payload, password: appPassword, userId })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || data.details || `Request failed (${response.status})`);
+    return data;
+  }
+
+  loginBtn.addEventListener("click", async () => {
+    const entered = passwordInput.value;
+    if (!entered) { alert("Password লিখো।"); return; }
+    appPassword = entered;
+    loginBtn.disabled = true;
+    status.textContent = "Checking…";
+    try {
+      // A harmless authenticated test request; the backend requires a message,
+      // so use a tiny greeting to verify the password and API connection.
+      const data = await callWorker({ message: "শুধু লিখো: MAYA সংযুক্ত।", useSearch: false });
+      loginBox.classList.add("hidden");
+      chatForm.classList.remove("hidden");
+      messages.innerHTML = "";
+      addMessage("MAYA সংযুক্ত হয়েছে। কী জানতে চাও?", "maya");
+      status.textContent = data.memoryEnabled ? "Memory ready" : "Online";
+      passwordInput.value = "";
+    } catch (err) {
+      appPassword = "";
+      status.textContent = "Locked";
+      alert("সংযোগ হয়নি: " + err.message);
+    } finally {
+      loginBtn.disabled = false;
+    }
+  });
+
+  chatForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = messageInput.value.trim();
+    if (!message || busy) return;
+    busy = true;
+    sendBtn.disabled = true;
+    addMessage(message, "user");
+    messageInput.value = "";
+    const pending = document.createElement("div");
+    pending.className = "msg maya";
+    pending.textContent = "MAYA ভাবছে…";
+    messages.appendChild(pending);
+    messages.scrollTop = messages.scrollHeight;
+    try {
+      const data = await callWorker({ message, useSearch: true });
+      pending.textContent = data.reply || "উত্তর পাওয়া যায়নি।";
+      status.textContent = data.memoryEnabled ? "Memory ready" : "Online · Memory off";
+    } catch (err) {
+      pending.textContent = "সমস্যা হয়েছে: " + err.message;
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+      messageInput.focus();
+    }
+  });
+
+  fetch(WORKER_URL).then(r => r.json()).then(data => {
+    status.textContent = data.status ? "Backend online" : "Backend check";
+  }).catch(() => { status.textContent = "Backend check needed"; });
+})();
+</script>
+</body>
+</html>
