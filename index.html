@@ -1,80 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SURY AI - MAYA</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101426"><title>SURY AI — MAYA</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080b16;color:white;font-family:Arial,sans-serif;display:flex;justify-content:center;min-height:100vh;padding:20px}
-.app{width:100%;max-width:500px;display:flex;flex-direction:column;min-height:90vh;background:#111729;border:1px solid #26334f;border-radius:22px;overflow:hidden}
-header{padding:20px;text-align:center;background:#17213a}
-header h2{margin:0;color:#8dbbff}
-header p{margin:7px 0 0;color:#aab7d0;font-size:12px}
-.maya{text-align:center;padding:25px 15px 10px}
-.avatar{width:105px;height:105px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#36bafa);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 0 35px #536eff55}
-.maya h2{margin-bottom:5px}
-.status{color:#7ee6ad;font-size:13px}
-#chat{flex:1;padding:15px;overflow-y:auto;min-height:250px}
-.msg{padding:12px 15px;border-radius:15px;margin:10px 0;max-width:85%;line-height:1.5;font-size:14px}
-.bot{background:#202d49}
-.user{background:#315fbd;margin-left:auto}
-.controls{padding:12px;border-top:1px solid #293550}
-.inputrow{display:flex;gap:8px}
-input{flex:1;min-width:0;padding:14px;border-radius:12px;border:1px solid #394966;background:#0c1425;color:white;outline:none}
-button{border:0;border-radius:12px;padding:12px 15px;background:#527ff5;color:white;font-weight:bold}
-.buttons{display:flex;gap:8px;margin-top:10px}
-.buttons button{flex:1;background:#263858}
-footer{text-align:center;color:#8492aa;font-size:11px;padding:12px}
-</style>
-</head>
-<body>
-<div class="app">
-<header><h2>✨ SURY AI</h2><p>Your World, Your AI Companion</p></header>
-<section class="maya">
-<div class="avatar">👩🏻</div>
-<h2>MAYA</h2>
-<div class="status">● Your AI Companion</div>
-</section>
-<div id="chat"><div class="msg bot">Hello! ❤️ আমি MAYA। তোমার AI Companion। আমাকে যেকোনো প্রশ্ন করতে পারো!</div></div>
-<div class="controls">
-<div class="inputrow"><input id="message" placeholder="Message MAYA..."><button onclick="sendMessage()">Send</button></div>
-<div class="buttons"><button onclick="startVoice()">🎤 Voice</button><button onclick="speakLast()">🔊 Speak</button></div>
-</div>
-<footer>SURY AI • Powered by MAYA</footer>
-</div>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f4f5fb;font-family:system-ui,Arial,sans-serif}
+main{max-width:850px;margin:auto;min-height:100vh;padding:18px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:13px;padding:12px 0 20px}.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8c5cff,#16c6c2);font-size:25px}
+h1{font-size:21px;margin:0}small{color:#aab2ca}.panel{background:#141b30;border:1px solid #28324d;border-radius:18px;padding:14px}
+#chat{flex:1;min-height:48vh;max-height:65vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 14px;border-radius:15px;white-space:pre-wrap;line-height:1.5}.user{align-self:flex-end;background:#5140a8}.maya{align-self:flex-start;background:#222d48}
+form{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;background:#0d1427;color:white;border:1px solid #35415f;border-radius:12px;padding:14px;font-size:16px}
+button{border:0;border-radius:12px;padding:12px 15px;background:#8065f5;color:white;font-weight:650}button.secondary{background:#293653}button:disabled{opacity:.5}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.status{margin:10px 2px;color:#aab2ca;font-size:13px}
+</style></head>
+<body><main>
+<header><div class="avatar">M</div><div><h1>SURY AI · MAYA</h1><small>Your World, Your AI Companion</small></div></header>
+<section class="panel" id="chat" aria-live="polite"><div class="msg maya">হ্যালো! আমি MAYA। কীভাবে সাহায্য করতে পারি?</div></section>
+<div class="status" id="status">Backend URL সেট করে শুরু করো।</div>
+<form id="form"><input id="message" placeholder="MAYA-কে কিছু জিজ্ঞেস করো…" autocomplete="off"><button id="send">Send</button></form>
+<div class="controls"><button class="secondary" id="voice" type="button">🎙 কথা বলো</button><button class="secondary" id="speak" type="button">🔊 শেষ উত্তর শোনো</button><button class="secondary" id="clear" type="button">চ্যাট পরিষ্কার</button></div>
+</main>
 <script>
-let lastReply="Hello! আমি MAYA। তোমাকে কীভাবে সাহায্য করতে পারি?";
-function addMessage(text,type){
- const chat=document.getElementById("chat");
- const div=document.createElement("div");
- div.className="msg "+type; div.textContent=text;
- chat.appendChild(div); chat.scrollTop=chat.scrollHeight;
+const API_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/";
+const chat = document.getElementById("chat"), input = document.getElementById("message");
+const statusEl = document.getElementById("status"), send = document.getElementById("send");
+const userId = localStorage.getItem("mayaUserId") || ("u" + crypto.randomUUID().replaceAll("-","").slice(0,20));
+localStorage.setItem("mayaUserId", userId);
+let lastAnswer = "";
+
+function addMessage(text, who) {
+  const div = document.createElement("div"); div.className = "msg " + who;
+  div.textContent = text; chat.appendChild(div); chat.scrollTop = chat.scrollHeight;
 }
-function sendMessage(){
- const input=document.getElementById("message");
- const text=input.value.trim(); if(!text)return;
- addMessage(text,"user"); input.value="";
- let reply="তোমার কথা শুনলাম! ❤️ আমি MAYA। তোমাকে আরও ভালোভাবে সাহায্য করতে চাই।";
- if(/hello|hi|হ্যালো|হাই/i.test(text)) reply="হ্যালো! ❤️ কেমন আছো? আমি MAYA।";
- else if(/তোমার নাম|your name/i.test(text)) reply="আমার নাম MAYA। আমি SURY AI-এর AI Companion।";
- else if(/তুমি কে|who are you/i.test(text)) reply="আমি MAYA, তোমার AI Companion।";
- lastReply=reply; setTimeout(()=>addMessage(reply,"bot"),400);
-}
-document.getElementById("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
-function speakLast(){
- if(!("speechSynthesis" in window))return;
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(lastReply);
- utterance.lang="bn-IN"; speechSynthesis.speak(utterance);
-}
-function startVoice(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){addMessage("তোমার ব্রাউজারে Voice Recognition সাপোর্ট নেই। Chrome ব্যবহার করো।","bot");return;}
- const recognition=new SpeechRecognition(); recognition.lang="bn-IN";
- recognition.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;sendMessage();};
- recognition.start();
-}
-</script>
-</body>
-</html>
+document.getElementById("form").addEventListener("submit", async e => {
+  e.preventDefault(); const message = input.value.trim(); if (!message) return;
+  addMessage(message, "user"); input.value = ""; send.disabled = true; statusEl.textContent = "MAYA ভাবছে…";
+  try {
+    const res = await fetch(API_URL, { method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message,userId,useSearch:true}) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.details || data.error || "Request failed");
+    lastAnswer = data.reply || "উত্তর পাওয়া যায়নি।"; addMessage(lastAnswer, "maya");
+    statusEl.textContent = `Model: ${data.model} · Memory: ${data.memoryEnabled ? "চালু" : "বন্ধ"} · ${data.timeIndia}`;
+  } catch(err) { addMessage("সংযোগে সমস্যা: " + err.message, "maya"); statusEl.textContent = "Backend URL ও Worker পরীক্ষা করো।"; }
+  finally { send.disabled = false; input.focus(); }
+});
+document.getElementById("clear").onclick = () => { chat.innerHTML = ""; lastAnswer = ""; };
+document.getElementById("speak").onclick = () => {
+  if (!lastAnswer || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(lastAnswer); u.lang = "bn-IN"; speechSynthesis.speak(u);
+};
+document.getElementById("voice").onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { statusEl.textContent = "এই ব্রাউজারে Speech Recognition নেই।"; return; }
+  const r = new SR(); r.lang = "bn-IN"; r.onresult = e => { input.value = e.results[0][0].transcript; input.focus(); };
+  r.onerror = () => statusEl.textContent = "মাইক্রোফোন অনুমতি ও ইন্টারনেট পরীক্ষা করো।"; r.start();
+};
+</script></body></html>
