@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>SURY AI — MAYA</title>
+<style>
+:root{--bg:#070707;--panel:#111;--red:#ff1738;--red2:#8d0018;--muted:#9a9a9a;--line:#3b111a;--white:#f6f6f6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 35%,#26000b 0,#0a0708 34%,#050505 75%);color:var(--white);font-family:Inter,system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+button,input{font:inherit}.app{max-width:1450px;margin:auto;padding:18px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#0d0b0cdd;border-radius:16px;padding:13px 17px;box-shadow:0 0 24px #ff17380c}
+.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--red)}.tag{font-size:11px;color:#aaa;letter-spacing:1px;margin-top:3px}.status{font-size:12px;color:#aaa}.dot{display:inline-block;width:8px;height:8px;background:#777;border-radius:50%;margin-right:7px}.dot.online{background:#25d477;box-shadow:0 0 10px #25d477}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 220px;gap:14px;flex:1}.panel{background:linear-gradient(145deg,#141112,#0b0a0a);border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}.panel h3{font-size:12px;letter-spacing:1.5px;color:#ff6479;margin:3px 0 14px}.item{padding:11px 10px;border:1px solid #271016;border-radius:10px;margin:8px 0;color:#ccc;font-size:13px;background:#0b090a}.item b{color:#fff}.center{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:550px;position:relative;overflow:hidden}.maya-orb{width:min(250px,55vw);aspect-ratio:1;border-radius:50%;margin:22px auto 12px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#4b0715 0,#18050a 48%,#090909 72%);border:1px solid #7f1027;box-shadow:0 0 35px #ff173833,inset 0 0 35px #ff173822;position:relative}.maya-orb:before,.maya-orb:after{content:"";position:absolute;inset:-12px;border:1px solid #ff173855;border-radius:50%;animation:pulse 3s ease-in-out infinite}.maya-orb:after{inset:-25px;opacity:.35;animation-delay:1.2s}.face{font-size:82px;filter:drop-shadow(0 0 16px #ff1738);color:#ff6b80}.maya-name{font-size:28px;font-weight:800;letter-spacing:5px}.sub{font-size:11px;color:#a8a8a8;letter-spacing:2px;margin-top:4px}.chat{width:100%;max-width:760px;margin-top:20px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:180px}.messages{overflow:auto;max-height:340px;display:flex;flex-direction:column;gap:9px;padding:4px}.msg{padding:11px 13px;border-radius:12px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#45101c;border:1px solid #8d1b35;max-width:88%}.msg.bot{align-self:flex-start;background:#171315;border:1px solid #3b2027;max-width:92%}.composer{display:flex;gap:8px;width:100%;padding-top:10px;border-top:1px solid #32121a}.composer input{min-width:0;flex:1;background:#090909;color:#fff;border:1px solid #54202b;border-radius:12px;padding:13px;outline:none}.btn{border:1px solid #a51b36;background:linear-gradient(135deg,#e51237,#750018);color:white;border-radius:11px;padding:11px 14px;font-weight:700;cursor:pointer}.btn.secondary{background:#171113;border-color:#4a2630;color:#eee}.btn:disabled{opacity:.5;cursor:not-allowed}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools .btn{font-size:12px;padding:9px 11px}.foot{font-size:11px;color:#777;text-align:center;margin-top:8px}.overlay{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.dialog{width:min(430px,100%);background:#100d0e;border:1px solid #7b1b30;border-radius:16px;padding:20px;box-shadow:0 0 40px #ff173822}.dialog h2{margin:0 0 8px}.dialog p{font-size:13px;color:#aaa;line-height:1.5}.dialog input{width:100%;padding:12px;border-radius:9px;border:1px solid #59202e;background:#050505;color:#fff;margin:8px 0 12px}
+@keyframes pulse{50%{transform:scale(1.04);opacity:.45}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.left,.right{display:none}.center{min-height:calc(100vh - 100px)}.maya-orb{width:180px;margin:14px auto 8px}.face{font-size:62px}.chat{margin-top:10px}.messages{max-height:36vh}.app{padding:10px}header{padding:11px 13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">SURY <span>AI</span></div><div class="tag">YOUR WORLD, YOUR AI COMPANION</div></div><div class="status"><i class="dot" id="dot"></i><span id="status">Connecting…</span></div></header>
+<div class="layout">
+<aside class="panel left"><h3>YOUR WORLD</h3><div class="item">◈ <b>Memory</b><br><small>Conversation context</small></div><div class="item">◎ <b>Quick Skills</b><br><small>Chat · Search · Voice</small></div><div class="item">◉ <b>Status</b><br><small id="memoryState">Memory checking…</small></div><div class="item">⌁ <b>Companion</b><br><small>MAYA AI</small></div></aside>
+<main class="panel center">
+<div class="maya-orb" aria-label="MAYA"><div class="face">✧</div></div>
+<div class="maya-name">MAYA</div><div class="sub">SURY AI COMPANION</div>
+<section class="chat"><div class="messages" id="messages"><div class="msg bot">হ্যালো! আমি MAYA। তোমার সঙ্গে কথা বলতে প্রস্তুত। 😊</div></div>
+<form class="composer" id="form"><input id="message" autocomplete="off" placeholder="MAYA-কে কিছু জিজ্ঞাসা করো…" aria-label="Message"><button class="btn" id="send" type="submit">Send</button></form>
+<div class="tools"><button class="btn secondary" id="voice">🎙 Voice input</button><button class="btn secondary" id="speak">🔊 Voice: ON</button><button class="btn secondary" id="clear">Clear chat</button><button class="btn secondary" id="settings">⚙ Settings</button></div>
+</section><div class="foot">MAYA can make mistakes. Verify important information.</div>
+</main>
+<aside class="panel right"><h3>CONTROL HUB</h3><div class="item"><b>Chat</b><br><small>AI conversation</small></div><div class="item"><b>Voice</b><br><small>Speech input & output</small></div><div class="item"><b>Web Search</b><br><small>Google Search grounding (if enabled)</small></div><div class="item"><b>Backend</b><br><small id="backendState">Checking connection</small></div></aside>
+</div></div>
+<div class="overlay" id="overlay"><div class="dialog"><h2>Connection settings</h2><p>Cloudflare Worker URL এবং APP_PASSWORD দাও। Password এই browser-এর local storage-এ রাখা হবে; কাউকে শেয়ার কোরো না।</p><label>Worker URL</label><input id="workerUrl" value="https://maya-sury-ai.suryamal226.workers.dev/"><label>App password</label><input id="appPassword" type="password" placeholder="তোমার Cloudflare APP_PASSWORD"><div style="display:flex;gap:8px"><button class="btn" id="save">Save settings</button><button class="btn secondary" id="cancel">Cancel</button></div></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const DEFAULT_URL = "https://maya-sury-ai.suryamal226.workers.dev/";
+let workerUrl = localStorage.getItem("maya_worker_url") || DEFAULT_URL;
+let appPassword = localStorage.getItem("maya_app_password") || "";
+let userId = localStorage.getItem("maya_user_id");
+if (!userId) { userId = "maya-" + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)); localStorage.setItem("maya_user_id", userId); }
+let voiceOn = true, busy = false;
+function addMessage(text, who) { const el=document.createElement("div"); el.className="msg "+who; el.textContent=text; $("messages").appendChild(el); $("messages").scrollTop=$("messages").scrollHeight; }
+function setStatus(ok, text) { $("dot").className="dot"+(ok?" online":""); $("status").textContent=text; $("backendState").textContent=ok?"Connected":"Not connected"; }
+async function checkBackend(){try{const r=await fetch(workerUrl,{method:"GET"});const d=await r.json();setStatus(r.ok,d.status||"Online");$("memoryState").textContent=d.memoryConfigured?"KV connected":"KV not configured";}catch(e){setStatus(false,"Connection unavailable");$("memoryState").textContent="Unavailable";}}
+function openSettings(){ $("workerUrl").value=workerUrl; $("appPassword").value=appPassword; $("overlay").style.display="flex"; }
+$("settings").onclick=openSettings; $("cancel").onclick=()=>$("overlay").style.display="none";
+$("save").onclick=()=>{workerUrl=$("workerUrl").value.trim();appPassword=$("appPassword").value;localStorage.setItem("maya_worker_url",workerUrl);localStorage.setItem("maya_app_password",appPassword);$("overlay").style.display="none";checkBackend();};
+async function sendMessage(message){if(busy)return;if(!appPassword){openSettings();addMessage("প্রথমে Settings-এ গিয়ে তোমার APP_PASSWORD বসাও।","bot");return;}busy=true;$("send").disabled=true;addMessage(message,"user");const wait=document.createElement("div");wait.className="msg bot";wait.textContent="MAYA ভাবছে…";$("messages").appendChild(wait);
+try{const r=await fetch(workerUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,password:appPassword,userId,useSearch:true})});const d=await r.json();wait.remove();if(!r.ok||d.error){addMessage("সমস্যা: "+(d.details||d.error||("HTTP "+r.status)),"bot");}else{addMessage(d.reply||"উত্তর পাওয়া যায়নি।","bot");if(voiceOn&&"speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.reply);u.lang=/[\u0980-\u09FF]/.test(d.reply)?"bn-IN":"en-IN";speechSynthesis.speak(u);}}}catch(e){wait.remove();addMessage("সংযোগ হয়নি। Worker URL এবং ইন্টারনেট পরীক্ষা করো।","bot");}finally{busy=false;$("send").disabled=false;$("message").focus();}}
+$("form").addEventListener("submit",e=>{e.preventDefault();const m=$("message").value.trim();if(!m)return;$("message").value="";sendMessage(m);});
+$("speak").onclick=()=>{voiceOn=!voiceOn;$("speak").textContent=voiceOn?"🔊 Voice: ON":"🔇 Voice: OFF";if(!voiceOn&&"speechSynthesis"in window)speechSynthesis.cancel();};
+$("clear").onclick=()=>{$("messages").innerHTML="";addMessage("এই স্ক্রিনের কথোপকথন পরিষ্কার করা হয়েছে। Server-এর saved memory মুছতে আলাদা memory management প্রয়োজন।","bot");};
+$("voice").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addMessage("এই browser-এ Speech Recognition সমর্থিত নয়। Chrome ব্যবহার করে microphone permission দাও।","bot");return;}const rec=new SR();rec.lang="bn-IN";rec.interimResults=false;rec.onresult=e=>{$("message").value=e.results[0][0].transcript;$("message").focus();};rec.onerror=e=>addMessage("Voice input error: "+e.error,"bot");rec.start();};
+checkBackend();if(!appPassword)setTimeout(openSettings,700);
+</script>
+</body>
+</html>
